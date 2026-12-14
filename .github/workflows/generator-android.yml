@@ -856,8 +856,17 @@ jobs:
           fi
           ls -l ./signed-apk/
 
+      - name: Upload client artifact
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        if: always()
+        with:
+          name: android-client-output
+          path: ./signed-apk/*.apk
+
       - name: send file to rdgen server
         if: ${{ env.rdgen == 'true' }}
+        continue-on-error: true
         uses: nick-fields/retry@v4
         with:
           timeout_minutes: 10
